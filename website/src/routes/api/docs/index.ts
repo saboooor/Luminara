@@ -42,5 +42,10 @@ export const onGet: RequestHandler = async ({ json, cacheControl }) => {
     ];
   });
   cacheControl({ public: true, maxAge: 300 });
-  json(200, { version: 1, menu: buildMenu(metadata), pages });
+  json(200, {
+    version: 1,
+    root: 'https://luminaramc.org/docs/',
+    menu: buildMenu(metadata),
+    pages,
+  });
 };
