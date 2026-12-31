@@ -141,7 +141,23 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
           aria-label="Toggle documentation menu"
           aria-expanded={sideMenuOpen.value}
           aria-controls="docs-sidebar"
-          onClick$={() => {
+          onClick$={(event, toggle) => {
+            // A cold sidebar may still be hidden on the next animation frame.
+            if (!sideMenuOpen.value && event.detail === 0) {
+              const panel = document.getElementById('docs-menu-panel');
+              if (panel) {
+                const shown = new MutationObserver(() => {
+                  shown.disconnect();
+                  if (sideMenuOpen.value && document.activeElement === toggle) {
+                    panel.scrollTop = 0;
+                    document
+                      .getElementById('docs-guide-search')
+                      ?.focus({ preventScroll: true });
+                  }
+                });
+                shown.observe(panel, { attributeFilter: ['class'] });
+              }
+            }
             sideMenuOpen.value = !sideMenuOpen.value;
           }}
         >

@@ -104,7 +104,7 @@ Read the [rules](/docs/rules/), then follow [your first day](/docs/getting-start
 
 {/* audience:website */}
 
-The sidebar groups related guides. Its search matches guide titles, descriptions, and keywords; try “scroll”, “trust”, “fuel”, or “prefix”.
+The sidebar groups related guides. Search by title, description, or keyword, such as “scroll”, “trust”, or “fuel”. Enter a command like “/ah sell” to jump to an example in a guide.
 
 {/* /audience */}
 

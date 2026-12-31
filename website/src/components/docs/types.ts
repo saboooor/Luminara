@@ -10,6 +10,8 @@ export type GuideMetadata = {
   extra_buttons?: { label: string; href: string; icon?: string }[];
   description?: string;
   keywords?: string;
+  /** Website search maps documented command examples to their section IDs. */
+  commands?: Record<string, string>;
   contributors?: string[];
   date_created?: string;
   last_updated?: string;

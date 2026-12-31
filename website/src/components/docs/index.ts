@@ -1,5 +1,5 @@
 import { type ContentMenu } from '@qwik.dev/router';
-import { type MarkdownItems } from './types';
+import type { GuideMetadata, MarkdownItems } from './types';
 
 const menuItemPriority: Record<string, number> = {
   'Player handbook': 1,
@@ -58,13 +58,66 @@ export function buildMenu(markdownItems: MarkdownItems): ContentMenu[] {
   return root;
 }
 
-export function searchGuides(markdownItems: MarkdownItems, query: string) {
-  const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-  return Object.entries(markdownItems)
+type GuideMatch = {
+  path: string;
+  item: GuideMetadata;
+  href: string;
+  command?: string;
+};
+
+type CommandMatch = GuideMatch & { score: number };
+
+function matchCommand(path: string, item: GuideMetadata, prefix: string) {
+  if (!item.commands) return;
+  const name = prefix.slice(1).split(' ')[0];
+  const topics = `${item.title} ${item.keywords || ''}`
+    .toLowerCase()
+    .split(/\W+/);
+  const topic = topics.includes(name) ? 2 : Number(topics.includes(`${name}s`));
+  let best: CommandMatch | undefined;
+  for (const [command, id] of Object.entries(item.commands)) {
+    const value = command.toLowerCase();
+    if (!value.startsWith(prefix)) continue;
+
+    // Prefer whole names, then dedicated guides, then the command's usage syntax.
+    const complete = value === prefix || value.startsWith(`${prefix} `);
+    const signature =
+      value === prefix ||
+      value.startsWith(`${prefix} <`) ||
+      value.startsWith(`${prefix} [`);
+    const score = complete ? 1 + topic * 2 + Number(signature) : 0;
+    if (!best || score > best.score)
+      best = { path, item, href: id ? `${path}#${id}` : path, command, score };
+  }
+  return best;
+}
+
+export function searchGuides(
+  markdownItems: MarkdownItems,
+  query: string
+): GuideMatch[] {
+  const text = query.trim().toLowerCase().replace(/\s+/g, ' ');
+  const terms = text.split(' ');
+  const entries = Object.entries(markdownItems);
+  const guides = entries
     .filter(([path, item]) => {
       const haystack =
-        `${item.title} ${item.description || ''} ${item.keywords || ''} ${path}`.toLocaleLowerCase();
+        `${item.title} ${item.description || ''} ${item.keywords || ''} ${path}`.toLowerCase();
       return terms.every((term) => haystack.includes(term));
     })
-    .sort(([, a], [, b]) => a.title.localeCompare(b.title));
+    .sort(([, a], [, b]) => a.title.localeCompare(b.title))
+    .map(([path, item]) => ({ path, item, href: path }));
+
+  // Keep ordinary searches unchanged. A leading slash prioritizes actual commands over path fragments.
+  if (!text.startsWith('/') && guides.length) return guides;
+  const prefix = text.startsWith('/') ? text : `/${text}`;
+  const commands: CommandMatch[] = [];
+  for (const [path, item] of entries) {
+    const match = matchCommand(path, item, prefix);
+    if (match) commands.push(match);
+  }
+  if (!commands.length) return guides;
+  return commands.sort(
+    (a, b) => b.score - a.score || a.item.title.localeCompare(b.item.title)
+  );
 }

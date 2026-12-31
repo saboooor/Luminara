@@ -2,8 +2,13 @@ import {
   docsVisibleTo,
   type DocsAudience,
 } from '~/components/docs/docs-audience';
-import { component$, Slot, useSignal } from '@qwik.dev/core';
-import { routeLoader$, useLocation } from '@qwik.dev/router';
+import { component$, Slot, useSignal, useVisibleTask$ } from '@qwik.dev/core';
+import {
+  type ContentHeading,
+  routeLoader$,
+  useDocumentHead,
+  useLocation,
+} from '@qwik.dev/router';
 import { Breadcrumbs } from '~/components/docs/Breadcrumbs';
 import { DocsSidebar } from '~/components/docs/SideBar';
 import Contributors from '~/components/docs/Contributors';
@@ -15,12 +20,15 @@ import {
 } from '~/components/docs/types';
 export type { MarkdownItems } from '~/components/docs/types';
 
+type GuideModule = {
+  frontmatter?: GuideMetadata & { commandSections?: Record<string, number> };
+  headings?: ContentHeading[];
+};
+
 export const getMarkdownItems = async (audience: DocsAudience = 'website') => {
   const rawData = await Promise.all(
     Object.entries(
-      import.meta.glob<{ frontmatter?: GuideMetadata }>(
-        '/src/routes/docs/**/*.{md,mdx}'
-      )
+      import.meta.glob<GuideModule>('/src/routes/docs/**/*.{md,mdx}')
     ).map(async ([k, v]) => {
       return [
         k
@@ -48,6 +56,14 @@ export const getMarkdownItems = async (audience: DocsAudience = 'website') => {
         date_created: v.frontmatter.date_created,
         last_updated: v.frontmatter.last_updated,
       };
+      if (audience === 'website' && v.frontmatter.commandSections) {
+        markdownItems[k].commands = Object.fromEntries(
+          Object.entries(v.frontmatter.commandSections).map(([example, i]) => [
+            example,
+            v.headings?.[i]?.id ?? '',
+          ])
+        );
+      }
     }
   });
   return markdownItems;
@@ -66,27 +82,50 @@ export const useMarkdownItems = routeLoader$(async ({ url, error }) => {
 
 export default component$(() => {
   const sideMenuOpen = useSignal(false);
-  const markdownItems = useMarkdownItems();
+  const layout = useSignal<HTMLDivElement>();
+  // Long breadcrumbs wrap on phones. Keep both search and heading targets below them.
+  // oxlint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(({ cleanup }) => {
+    const root = layout.value;
+    const nav = root?.querySelector('nav');
+    if (!root || !nav) return;
+    const update = () => {
+      root.style.setProperty(
+        '--docs-nav-bottom',
+        `${nav.getBoundingClientRect().bottom}px`
+      );
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(nav);
+    update();
+    cleanup(() => observer.disconnect());
+  });
+  // The document head updates with the new article, before the router scrolls to a fragment.
+  const { title } = useDocumentHead();
   const { url } = useLocation();
   const currentPath = `${url.pathname.replace(/\/$/, '')}/`;
-  const currentItem = Object.entries(markdownItems.value).find(([k]) => {
-    return currentPath == k;
-  });
-  const title = currentItem ? currentItem[1].title : 'Docs';
   return (
-    <div class="min-h-dvh pt-20 lg:pl-[calc(100%/6+3rem)] xl:pr-[calc(100%/6+3rem)]">
+    <div
+      ref={layout}
+      style={{
+        '--docs-menu-top':
+          'max(10rem, calc(var(--docs-nav-bottom, 0px) + 0.5rem))',
+        '--docs-content-top': 'calc(var(--docs-menu-top) + 1rem)',
+      }}
+      class="min-h-dvh lg:pl-[calc(100%/6+3rem)] xl:pr-[calc(100%/6+3rem)]"
+    >
       <DocsSidebar sideMenuOpen={sideMenuOpen} />
       <Breadcrumbs sideMenuOpen={sideMenuOpen} />
-      <main class="markdown mx-auto w-full max-w-4xl min-w-0 px-4 pt-24 pb-24 sm:px-6">
-        <article class="docs-content min-w-0 wrap-break-word [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24 [&_pre]:max-w-full [&_pre]:overflow-x-auto">
+      <main class="markdown mx-auto w-full max-w-4xl min-w-0 px-4 pt-(--docs-content-top) pb-24 sm:px-6">
+        <article class="docs-content min-w-0 wrap-break-word [&_:is(h1,h2,h3)]:scroll-mt-(--docs-content-top)! [&_pre]:max-w-full [&_pre]:overflow-x-auto">
           <h1 class="border-b border-gray-700 pb-4 text-center font-bold">
-            {title}
+            {title || 'Docs'}
           </h1>
           <Slot />
           <Contributors />
         </article>
       </main>
-      <OnThisPage />
+      <OnThisPage key={currentPath} />
     </div>
   );
 });

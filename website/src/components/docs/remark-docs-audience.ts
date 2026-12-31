@@ -92,6 +92,26 @@ function preserveInlineMarkup(node: Node) {
   node.children = children;
 }
 
+/** Track heading order so the router can supply the final, deduplicated IDs. */
+export function commandSections(tree: Node) {
+  const commands: Record<string, number> = {};
+  let heading = -1;
+  function visit(node: Node) {
+    if (node.type === 'heading') heading++;
+    if (
+      node.type === 'inlineCode' &&
+      node.value &&
+      /^\/[\w-]+(?:\s|$)/.test(node.value)
+    ) {
+      const example = node.value.replace(/\s+/g, ' ');
+      commands[example] ??= heading;
+    }
+    node.children?.forEach(visit);
+  }
+  visit(tree);
+  return commands;
+}
+
 /** Reparse the website variant before heading IDs, menus, and rendered HTML are generated. */
 export function remarkDocsAudience(this: Processor) {
   return (_tree: unknown, file: { value: unknown }) => {
@@ -109,6 +129,13 @@ export function remarkDocsAudience(this: Processor) {
         node.children[0].value?.trim() === '{/* pagebreak */}'
       );
     });
+    // Qwik reads the filtered tree's frontmatter next. Only index visible examples.
+    const metadata = tree.children?.find((node) => node.type === 'yaml');
+    if (metadata) {
+      const commands = commandSections(tree);
+      if (Object.keys(commands).length)
+        metadata.value += `\ncommandSections: ${JSON.stringify(commands)}`;
+    }
     preserveInlineMarkup(tree);
     return tree;
   };

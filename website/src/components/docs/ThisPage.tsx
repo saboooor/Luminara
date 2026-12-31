@@ -1,4 +1,5 @@
-import { $, component$, useOnDocument, useSignal } from '@qwik.dev/core';
+import { component$, useSignal, useVisibleTask$ } from '@qwik.dev/core';
+import { trackOutline } from './outline';
 import { useContent, useLocation, useDocumentHead } from '@qwik.dev/router';
 import AlertCircle from 'lucide-icons-qwik/icons/AlertCircle';
 import Edit from 'lucide-icons-qwik/icons/Edit';
@@ -42,47 +43,20 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
 
   const editUrl = `https://github.com/saboooor/Luminara/tree/master/website/src/routes/${githubEditRoute}`;
 
-  const useActiveItem = (itemIds: string[]) => {
-    const activeId = useSignal<string | null>(null);
-    useOnDocument(
-      'scroll',
-      $(() => {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                activeId.value = entry.target.id;
-              }
-            });
-          },
-          { rootMargin: '0% 0% -80% 0%' }
-        );
-
-        itemIds.forEach((id) => {
-          const element = document.getElementById(id);
-          if (element) {
-            observer.observe(element);
-          }
-        });
-
-        return () => {
-          itemIds.forEach((id) => {
-            const element = document.getElementById(id);
-            if (element) {
-              observer.unobserve(element);
-            }
-          });
-        };
-      })
-    );
-
-    return activeId;
-  };
-
-  const activeId = useActiveItem(contentHeadings.map((h) => h.id));
+  const ids = contentHeadings.map((h) => h.id);
+  const activeId = useSignal(ids[0]);
+  // oxlint-disable-next-line qwik/no-use-visible-task
+  useVisibleTask$(() =>
+    trackOutline(ids, (id) => {
+      activeId.value = id;
+    })
+  );
 
   return (
-    <aside class="lum-card lum-grad-bg-gray-900/50 markdown fixed inset-y-24 right-12 z-[40] hidden w-1/6 px-0 pt-14 pb-0 backdrop-blur-lg sm:px-6 xl:flex">
+    <aside
+      aria-label="Page information"
+      class="lum-card lum-grad-bg-gray-900/50 markdown fixed inset-y-24 right-12 z-[40] hidden w-1/6 px-0 pt-14 pb-0 backdrop-blur-lg sm:px-6 xl:flex"
+    >
       {contentHeadings.length > 0 ? (
         <>
           <h6 class="border-b border-b-gray-700 py-3">On this page</h6>
@@ -91,6 +65,18 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
               <a
                 key={h.id}
                 href={`#${h.id}`}
+                onClick$={(event) => {
+                  // A link near the end can change the URL without a scroll or hashchange event.
+                  if (
+                    !event.metaKey &&
+                    !event.ctrlKey &&
+                    !event.shiftKey &&
+                    !event.altKey
+                  ) {
+                    activeId.value = h.id;
+                  }
+                }}
+                aria-current={activeId.value === h.id ? 'location' : undefined}
                 class={{
                   'lum-btn lum-bg-transparent text-left text-ellipsis whitespace-normal': true,
                   'text-lum-accent!': activeId.value === h.id,
