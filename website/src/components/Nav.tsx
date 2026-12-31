@@ -1,4 +1,4 @@
-import { component$, Fragment } from '@qwik.dev/core';
+import { $, component$, Fragment } from '@qwik.dev/core';
 import { Link, useLocation } from '@qwik.dev/router';
 import { Nav, Dropdown } from '@luminescent/ui-qwik';
 import Book from 'lucide-icons-qwik/icons/Book';
@@ -18,12 +18,24 @@ import Logo from '~/images/logo.png?jsx';
 
 export default component$(() => {
   const loc = useLocation();
+  const closeOnExit = $((event: FocusEvent, group: HTMLDivElement) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      !group.contains(event.relatedTarget) &&
+      group.querySelector('button[aria-expanded="true"]')
+    ) {
+      // Use Dropdown's outside-click dismissal. Toggling its button can reopen
+      // the panel when a pointer click and a focus change happen together.
+      group.click();
+    }
+  });
 
   return (
     <Nav
       floating
       fixed
       nohamburger
+      class="z-60!"
       colorClass="lum-grad-bg-nav-bg"
       style={{
         '--lum-border-radius': '1rem',
@@ -32,6 +44,7 @@ export default component$(() => {
       <Link
         q:slot="start"
         href="/"
+        aria-label="Luminara home"
         class="lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg px-2 py-1"
       >
         <Logo class="h-8 w-auto shrink-0 object-contain" />
@@ -49,52 +62,52 @@ export default component$(() => {
         q:slot="end"
         href="/docs/rules"
         class={{
-          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden sm:flex': true,
+          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden max-lg:px-2! sm:flex': true,
         }}
       >
-        <Scale size={24} /> Rules
+        <Scale size={24} class="max-lg:hidden" /> Rules
       </Link>
       <Link
         q:slot="end"
         href="/docs"
         class={{
-          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden sm:flex': true,
+          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden max-lg:px-2! sm:flex': true,
         }}
       >
-        <Book size={24} /> Docs
+        <Book size={24} class="max-lg:hidden" /> Docs
       </Link>
       <Link
         q:slot="end"
         href="/vote"
         class={{
-          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden sm:flex': true,
+          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden max-lg:px-2! sm:flex': true,
         }}
       >
-        <Vote size={24} /> Vote
+        <Vote size={24} class="max-lg:hidden" /> Vote
       </Link>
       <Link
         q:slot="end"
         href="/ranks"
         class={{
-          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden md:flex': true,
+          'lum-btn lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden max-lg:px-2! md:flex': true,
         }}
       >
-        <Crown size={24} /> Ranks
+        <Crown size={24} class="max-lg:hidden" /> Ranks
       </Link>
 
       <Dropdown
         id="nav-resources"
         q:slot="end"
-        hover
-        class={{
-          'lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg hidden sm:flex': true,
-        }}
+        align="right"
+        aria-haspopup={false}
+        outerProps={{ class: 'hidden sm:block', onFocusOut$: closeOnExit }}
+        class="lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg max-lg:px-2!"
         panelProps={{
-          class: 'lum-grad-bg-nav-bg',
+          class: 'lum-grad-bg-gray-900 max-h-[calc(100dvh-5rem)]!',
         }}
       >
         <Fragment q:slot="dropdown">
-          <Ellipsis size={24} />
+          <Ellipsis size={24} class="max-lg:hidden" />
           More
         </Fragment>
         <Link
@@ -117,6 +130,7 @@ export default component$(() => {
         </a>
         <a
           href="https://luminescent.dev"
+          aria-label="Luminescent"
           class="lum-btn lum-bg-transparent rounded-lum-1 hover:lum-bg-nav-bg"
         >
           <LuminescentFull />
@@ -161,9 +175,12 @@ export default component$(() => {
         q:slot="mobile"
         noChevron
         top
-        align="center"
+        align="right"
+        aria-haspopup={false}
+        outerProps={{ onFocusOut$: closeOnExit }}
         panelProps={{
-          class: 'lum-grad-bg-nav-bg/100 rounded-lum-1',
+          class:
+            'lum-grad-bg-gray-900 rounded-lum-1 max-h-[calc(100dvh-5rem)]!',
         }}
         class="hover:lum-bg-nav-bg! lum-bg-transparent rounded-lum-1 flex-col! gap-1! p-1! text-[0.65rem]!"
       >
@@ -191,6 +208,7 @@ export default component$(() => {
         </a>
         <a
           href="https://luminescent.dev"
+          aria-label="Luminescent"
           class="lum-btn lum-btn-p-1! lum-bg-transparent rounded-lum-2 hover:lum-bg-nav-bg"
         >
           <LuminescentFull />
