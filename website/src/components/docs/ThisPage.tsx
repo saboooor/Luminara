@@ -55,12 +55,12 @@ export const OnThisPage = component$(({ readOnly }: { readOnly?: boolean }) => {
   return (
     <aside
       aria-label="Page information"
-      class="lum-card lum-grad-bg-gray-900/50 markdown fixed inset-y-24 right-12 z-[40] hidden w-1/6 px-0 pt-14 pb-0 backdrop-blur-lg sm:px-6 xl:flex"
+      class="lum-card lum-grad-bg-gray-900/50 markdown fixed top-24 right-12 bottom-[var(--docs-sidebar-bottom,6rem)] z-[40] hidden w-[var(--docs-sidebar-width,16.67%)] overflow-y-auto px-0 pt-0 pb-0 backdrop-blur-lg sm:px-6 xl:flex"
     >
       {contentHeadings.length > 0 ? (
         <>
           <h6 class="border-b border-b-gray-700 py-3">On this page</h6>
-          <div class="relative flex flex-col gap-2 overflow-y-scroll">
+          <div class="relative flex shrink-0 flex-col gap-2">
             {contentHeadings.map((h) => (
               <a
                 key={h.id}

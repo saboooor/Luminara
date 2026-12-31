@@ -108,11 +108,14 @@ export default component$(() => {
     <div
       ref={layout}
       style={{
+        '--docs-sidebar-width': 'max(16rem, calc(100% / 6))',
+        '--docs-sidebar-bottom': 'clamp(1rem, 100dvh - 24rem, 6rem)',
+        '--docs-inset': 'calc(var(--docs-sidebar-width) + 3rem)',
         '--docs-menu-top':
           'max(10rem, calc(var(--docs-nav-bottom, 0px) + 0.5rem))',
         '--docs-content-top': 'calc(var(--docs-menu-top) + 1rem)',
       }}
-      class="min-h-dvh lg:pl-[calc(100%/6+3rem)] xl:pr-[calc(100%/6+3rem)]"
+      class="min-h-dvh lg:pl-(--docs-inset) xl:pr-(--docs-inset)"
     >
       <DocsSidebar sideMenuOpen={sideMenuOpen} />
       <Breadcrumbs sideMenuOpen={sideMenuOpen} />

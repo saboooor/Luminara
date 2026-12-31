@@ -1,4 +1,10 @@
-import { component$, QRL, useSignal, useContextProvider } from '@qwik.dev/core';
+import {
+  component$,
+  QRL,
+  useId,
+  useSignal,
+  useContextProvider,
+} from '@qwik.dev/core';
 import { ContentMenu, Link } from '@qwik.dev/router';
 import { MarkdownItems } from '~/routes/docs/layout';
 import Accordion, { openItemsContext } from './Accordion';
@@ -13,6 +19,7 @@ export const MenuItems = component$(
   }) => {
     const { items, pathname, markdownItems, onClick$ } = props;
     const level = props.level || 0;
+    const menuId = useId();
 
     const isActiveOrParent = (item: ContentMenu): boolean => {
       if (item.href === pathname) return true;
@@ -25,6 +32,8 @@ export const MenuItems = component$(
       (items || []).filter(isActiveOrParent).map((item) => item.text || '')
     );
     useContextProvider(openItemsContext, openItems);
+    const isOpen = (item: ContentMenu, index: number) =>
+      openItems.value.includes(item.text || `docs-item-${index}`);
 
     return (
       <div
@@ -40,8 +49,10 @@ export const MenuItems = component$(
                 <div class="mb-1">
                   <Accordion
                     sectionName={item.text || `docs-item-${i}`}
+                    aria-controls={`${menuId}-${i}`}
+                    aria-haspopup={false}
                     class={{
-                      'lum-bg-transparent w-full': true,
+                      'lum-bg-transparent w-full text-left whitespace-normal': true,
                       'lum-btn-p-1! rounded-lum-1 text-sm': level > 0,
                       'text-lum-accent': isActiveOrParent(item),
                     }}
@@ -49,14 +60,12 @@ export const MenuItems = component$(
                     {item.text}
                   </Accordion>
                   <div
+                    id={`${menuId}-${i}`}
+                    inert={!isOpen(item, i)}
                     class={{
                       'overflow-hidden transition-all transition-discrete duration-300 starting:scale-90 starting:opacity-0': true,
-                      'hidden scale-90 opacity-0': !openItems.value.includes(
-                        item.text || `docs-item-${i}`
-                      ),
-                      'scale-100 opacity-100': openItems.value.includes(
-                        item.text || `docs-item-${i}`
-                      ),
+                      'hidden scale-90 opacity-0': !isOpen(item, i),
+                      'scale-100 opacity-100': isOpen(item, i),
                       'pl-1': level > 0,
                     }}
                   >
@@ -90,7 +99,7 @@ export const MenuItems = component$(
                 <Link
                   href={item.href}
                   class={{
-                    'lum-btn lum-bg-transparent': true,
+                    'lum-btn lum-bg-transparent w-full text-left wrap-anywhere whitespace-normal': true,
                     'lum-btn-p-1 rounded-lum-1 text-sm': level > 0,
                     'text-lum-accent!': item.href === pathname,
                   }}
@@ -119,9 +128,9 @@ export const MenuItems = component$(
                   onClick$={onClick$}
                   aria-current={item.href === pathname ? 'page' : undefined}
                 >
-                  <span class="flex-1">{item.text}</span>
+                  <span class="min-w-0 flex-1">{item.text}</span>
                   {item.href === pathname && (
-                    <span class="bg-lum-accent m-1 h-2 w-2 rounded-full" />
+                    <span class="bg-lum-accent m-1 h-2 w-2 shrink-0 rounded-full" />
                   )}
                 </Link>
               )}

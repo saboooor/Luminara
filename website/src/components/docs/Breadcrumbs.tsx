@@ -35,7 +35,11 @@ const BreadcrumbItem = component$<{
   useOnDocument(
     'click',
     $((event) => {
-      if (!event.composedPath().includes(container.value!))
+      // A lazy handler can run after dispatch, when composedPath() is empty.
+      if (
+        event.target instanceof Node &&
+        !container.value?.contains(event.target)
+      )
         opened.value = false;
     })
   );
@@ -92,7 +96,7 @@ const BreadcrumbItem = component$<{
             hidden={!opened.value}
             style={{ display: opened.value ? undefined : 'none' }}
             aria-labelledby={`${id}-toggle`}
-            class="lum-card lum-grad-bg-gray-900 absolute top-full left-0 mt-2 max-h-[min(24rem,60dvh)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-2 shadow-xl"
+            class="lum-card lum-grad-bg-gray-900 absolute top-full left-0 mt-2 max-h-[min(24rem,100dvh-var(--docs-menu-top)-4rem)] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto p-2 shadow-xl"
           >
             {choices.map((choice) => (
               <Link
@@ -131,7 +135,7 @@ export const Breadcrumbs = component$<{ sideMenuOpen: Signal<boolean> }>(
 
     return (
       <nav
-        class="lum-card lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-24 left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(100%/6+4rem)] lg:max-w-[calc(100vw-24rem)]"
+        class="lum-card lum-grad-bg-gray-900/50 lum-btn-p-2 fixed top-24 left-4 z-50 w-fit max-w-[calc(100vw-2rem)] flex-row items-center gap-1 p-2 text-sm backdrop-blur-lg lg:left-[calc(var(--docs-inset)+1rem)] lg:max-w-[calc(100%-var(--docs-inset)-2rem)] xl:max-w-[calc(100%-2*var(--docs-inset)-2rem)]"
         aria-label="Breadcrumb"
       >
         <button
