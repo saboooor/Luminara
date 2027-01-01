@@ -226,8 +226,8 @@ importers:
         specifier: ^7.2.3
         version: 7.2.3
       '@luminescent/ui-qwik':
-        specifier: 7.1.0
-        version: 7.1.0(@luminescent/ui@7.2.3)(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))
+        specifier: 7.1.1
+        version: 7.1.1(@luminescent/ui@7.2.3)(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))
       '@qwik.dev/core':
         specifier: 2.0.0-rc.6
         version: 2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)
@@ -250,8 +250,8 @@ importers:
         specifier: ^17.13.0
         version: 17.13.0
       lucide-icons-qwik:
-        specifier: 1.24.0-qwik-v2
-        version: 1.24.0-qwik-v2
+        specifier: 1.25.0-qwik-v2.1
+        version: 1.25.0-qwik-v2.1(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))
       oxlint-plugin-qwik:
         specifier: ^0.0.9
         version: 0.0.9(oxlint@1.87.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.1.0(@types/node@26.6.5)(@vitest/ui@5.0.3(vitest@5.0.3))(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1)))
@@ -271,8 +271,8 @@ importers:
         specifier: ^2.18.0
         version: 2.18.0
       simple-icons-qwik:
-        specifier: 16.19.0-qwik-v2
-        version: 16.19.0-qwik-v2
+        specifier: 16.27.0-qwik-v2.1
+        version: 16.27.0-qwik-v2.1(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
@@ -875,8 +875,8 @@ packages:
     peerDependencies:
       '@qwik.dev/core': ^2.0.0-rc.6
 
-  '@luminescent/ui-qwik@7.1.0':
-    resolution: {integrity: sha512-Q+H9++UTrtBJievQxFBjv9TiQFzq2/ZTmNC6Zeae7NMn/WCPb2F/F8SQr+es6RgUUdvkvH2cD9/wPpru3/s+Ag==}
+  '@luminescent/ui-qwik@7.1.1':
+    resolution: {integrity: sha512-XX/pRNYUTfUr/kCTV0DikzNPVIqExS9upLttI8S28gs3zQhdKRCIe8d/XDbBgdb3EyUff8oFyBw+jQQPNdVhXg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
     peerDependencies:
       '@luminescent/ui': 7.2.3
@@ -2903,9 +2903,11 @@ packages:
   longest-streak@3.0.1:
     resolution: {integrity: sha512-cHlYSUpL2s7Fb3394mYxwTYj8niTaNHUCLr0qdiCXQfSjfuA7CKofpX2uSwEfFDQ0EB7JcnMnm+GjbqqoinYYg==}
 
-  lucide-icons-qwik@1.24.0-qwik-v2:
-    resolution: {integrity: sha512-BK3AjKw1+KPOjZiJNaChu10+IYeJiC/thTG904a29ocDPe6BDefEeKljWTBkuaZv6AcxIR3VUWS0cyISsF4B+w==}
-    engines: {node: '>=16.8.0 <18.0.0 || >=18.11'}
+  lucide-icons-qwik@1.25.0-qwik-v2.1:
+    resolution: {integrity: sha512-cFb4I/N52/wAlYPeqOo4U0T4vfXZvv4gA8umQTDBalYpMmAxCTIkfA6wZbo3UiXUsXss7A9gzPfzMb5Eyzt7Gw==}
+    engines: {node: ^20.3.0 || >=21.0.0}
+    peerDependencies:
+      '@qwik.dev/core': ^2.0.0-rc.6
 
   lz-string@1.5.0:
     resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
@@ -3387,9 +3389,11 @@ packages:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
 
-  simple-icons-qwik@16.19.0-qwik-v2:
-    resolution: {integrity: sha512-ybnWJAdQNf9KlGtg0l/XGa2f4OoPTLfmfIxDmpiV6DGlpgRQ7H8PbOmSkifxjL/w1TUdaY2NwNbll6I7Jxek/w==}
-    engines: {node: '>=16.8.0 <18.0.0 || >=18.11'}
+  simple-icons-qwik@16.27.0-qwik-v2.1:
+    resolution: {integrity: sha512-ZNBcwrnmUWCE+IPNnc+VhDDT33pm6lMsAx33aYMcjL8mKbmEmFp5Fba1s3BdThnaPnxUsTa7DqLqp0cmUw2q1Q==}
+    engines: {node: ^20.3.0 || >=21.0.0}
+    peerDependencies:
+      '@qwik.dev/core': ^2.0.0-rc.6
 
   siphash@1.2.0:
     resolution: {integrity: sha512-zGo/O5A0Nr4oSteEAMlhemqQpCBbVTRaTjUQdO+QFUqe1iofq/NNPe2W1RxJreh89fIk6NhQcNi41UeTGCvr+g==}
@@ -4112,7 +4116,7 @@ snapshots:
     dependencies:
       '@qwik.dev/core': 2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)
 
-  '@luminescent/ui-qwik@7.1.0(@luminescent/ui@7.2.3)(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))':
+  '@luminescent/ui-qwik@7.1.1(@luminescent/ui@7.2.3)(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3))':
     dependencies:
       '@luminescent/ui': 7.2.3
       '@qwik.dev/core': 2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)
@@ -5628,7 +5632,9 @@ snapshots:
 
   longest-streak@3.0.1: {}
 
-  lucide-icons-qwik@1.24.0-qwik-v2: {}
+  lucide-icons-qwik@1.25.0-qwik-v2.1(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)):
+    dependencies:
+      '@qwik.dev/core': 2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)
 
   lz-string@1.5.0: {}
 
@@ -6612,7 +6618,9 @@ snapshots:
 
   shell-quote@1.12.0: {}
 
-  simple-icons-qwik@16.19.0-qwik-v2: {}
+  simple-icons-qwik@16.27.0-qwik-v2.1(@qwik.dev/core@2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)):
+    dependencies:
+      '@qwik.dev/core': 2.0.0-rc.6(@oxc-project/types@0.158.0)(@voidzero-dev/vite-plus-core@1.1.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(less@4.4.0)(sass@1.90.0)(stylus@0.62.0)(typescript@7.0.2)(yaml@2.9.1))(esbuild@0.28.2)(rollup@4.60.1)(vitest@5.0.3)
 
   siphash@1.2.0: {}
 
